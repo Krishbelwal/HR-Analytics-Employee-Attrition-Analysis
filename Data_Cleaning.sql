@@ -151,23 +151,6 @@ Or Monthly_income < 0;
 
 
                                                -- Data transformation -- 
-Alter Table Employee_Attrition modify column Education varchar(20);
-update Employee_Attrition 
-set Education = case 
-when 
-Education = 1 Then '10th'
-when 
-Education = 2 Then '12th'
-When 
-Education = 3 Then 'undergraduate'
-When
-Education = 4 Then 'Graduate'
-When
-Education = 5 Then 'postgraduate'
-Else 'unknown' End;
-
-
-
 Alter Table Employee_Attrition modify column `job_satisfaction` varchar(20);
 update Employee_Attrition 
 set job_satisfaction = case 
@@ -228,15 +211,6 @@ when
 YearsSinceLastPromption between 6 And 10 Then '6-10'
 When 
 YearsSinceLastPromption Between 11 And 15 Then '11-15'
-When 
-YearsSinceLastPromption Between 11 And 15 Then '11-15'
+Else '15+'
 End;
-
-
-
-SET SQL_SAFE_UPDATES = 0;
-UPDATE Employee_Attrition
-SET YearsINCurrentRole = CASE
-    WHEN YearsINCurrentRole = '15+' THEN '15 - 20'
-    ELSE YearsINCurrentRole
-END;
+select `YearsSinceLastPromption` , count(*) from employee_attrition group by `YearsSinceLastPromption`;
